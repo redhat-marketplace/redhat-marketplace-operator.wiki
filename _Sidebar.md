@@ -2,26 +2,26 @@
 
 ## Usage
 
-- [Onboarding Metering Definitions](./meterdefinition-onboarding.md)
-- [Using the report tool](./report-tool.md)
+- [Onboarding Metering Definitions](./meterdefinition-onboarding)
+- [Using the report tool](./report-tool)
 
 ## Contributing
 
 ### Learning
 
-- [Getting started](./getting-started.md)
-- [Best Practices](./best-practices.md)
-- [High Level Overview](./high-level-overview.md)
+- [Getting started](./getting-started)
+- [Best Practices](./best-practices)
+- [High Level Overview](./high-level-overview)
 
 ### Development
 
-- [Controller Utils](./controller-utils.md)
+- [Controller Utils](./controller-utils)
 
 ### Release
 
-- [Release Process](./release-process.md)
+- [Release Process](./release-process)
 
 ### Testing
 
-- [Controller Testing Tools](./controller-testing.md)
-- [Integration Testing Tools](./integration-testing.md)
+- [Controller Testing Tools](./controller-testing)
+- [Integration Testing Tools](./integration-testing)

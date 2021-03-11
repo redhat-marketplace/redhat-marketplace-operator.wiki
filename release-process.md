@@ -65,7 +65,7 @@ Hotfixes are started off of master. Bugfixes off of stable.
 
 Here is a convenient flow chart to use for releasing:
 
-![Automatic Release Flowchart](/images/OperatorReleaseProcess/start-release.png)
+![Automatic Release Flowchart](./images/OperatorReleaseProcess/start-release.png)
 
 ### Release
 
@@ -190,27 +190,27 @@ Before releasing, we need to do a few steps in partner connect.
 1. Go into [Partner Connect](https://connect.redhat.com)
 1. Navigate to the "Red Hat Marketplace Operator Image" project.
 1. Find the tag associated to the release and publish it.
-   ![Publish Image](/images/pc-publish-image.png)
+   ![Publish Image](./images/pc-publish-image.png)
    - To get to this UI, you'll need to select "Try our new interface link"
-     ![new ui link](/images/new-ui-link.png)
+     ![new ui link](./images/new-ui-link.png)
 1. Download the bundle from the [Generate Bundle](https://github.com/redhat-marketplace/redhat-marketplace-operator/actions?query=workflow%3A%22Generate+Bundle%22) action.
-   ![generate bundle](/images/github-action-generate-bundle.png)
+   ![generate bundle](./images/github-action-generate-bundle.png)
 
    1. Go to the checks > select "Generate Bundle" workflow > Select artifacts
-      ![download bundle 1](/images/pc-bundle_yaml_1.png)
+      ![download bundle 1](./images/pc-bundle_yaml_1.png)
    1. Download latest artifact with the prefix `stable-`
-      ![download bundle 2](/images/pc-bundle_yaml_2.png)
+      ![download bundle 2](./images/pc-bundle_yaml_2.png)
 
    - The bundle with `stable-` is for updating the stable channel. This is the one you will primarily use.
    - The bundle starting with `beta-` is for updating the beta channel. This not working on the Partner Connect side.
    - Also notice the bundle describes what it's deploying `bundle-s0.1.2-b0.1.2` says stable is version 0.1.2 and beta is 0.1.2. This helps verify you're not making mistake.
    - The zip file for the bundle has a zip file in it, you'll want to use it to deploy.
-     ![bundle zip file layout](/images/bundle_zip_location.png)
+     ![bundle zip file layout](./images/bundle_zip_location.png)
 
 1. Then navigate to the "Red Hat Marketplace Operator" project.
 1. Once inside the operator project, select `Operator Config`.
 1. Now upload the zip file included in the bundle you downloaded from the action download.
-   ![Publish Image](/images/pc-publish-operator.png)
+   ![Publish Image](./images/pc-publish-operator.png)
 1. You'll need to make sure the image is published and all the scorecard tests pass.
 1. If all the tests are passed and you're read, select publish and your new version of the operator will be released.
 
@@ -239,9 +239,9 @@ You can ignore this one, will not stop certification.
 On any branch build of Deploy, you can download an bundle index with just that release in it.
 
 1.  Go to checks > Select drop down for "Deploy OPM Index" under the "Deploy Image" workflow > Select Artifacts
-    ![catalog source image one](/images/test-source_yaml_1.png)
+    ![catalog source image one](./images/test-source_yaml_1.png)
 1.  Download the "test-catalog-source.yaml" artifact, unzip and apply the YAML to your cluster
-    ![catalog source image two](/images/test-source_yaml_2.png)
+    ![catalog source image two](./images/test-source_yaml_2.png)
 1. Test source creates a new provider in Operator Hub. On Openshift <= 4.3, it will be under the "Custom" type. On Openshift 4.4 >= it will be "RHM Test".
 
 1. To install latest, you will need to install the beta channel. It's best to install stable first then upgrade to beta at least once to verify upgrade.
