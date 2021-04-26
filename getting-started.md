@@ -12,12 +12,7 @@ For an overview of the different components and their purpose, checkout [High Le
 - [Setup](#setup)
   - [Prerequisites](#prerequisites)
   - [Setup-Steps](#setup-steps)
-- [Building and Running](#building-and-running)
-  - [Building](#building)
-  - [Running](#running-locally-manually)
-- [Local Development](#local-development)
-  - [Skaffold](#developing-with-skaffold-automatic)
-  - [Operator-sdk](#developing-with-operator-sdk-automatic)
+- [Building ](#building)
 - [Testing](#testing)
 
 ---
@@ -69,8 +64,10 @@ Some extra resources that could be useful.
 These are the required tools (and coding languages) to get the project up and running.
 1. Install [golang](https://golang.org/doc/install)
 1. Install [operator-sdk](https://github.com/operator-framework/operator-sdk)
-1. Install [minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/) and Install [CRC](https://developers.redhat.com/products/codeready-containers) (**Recommended**)
-1. Install [docker-for-mac](https://docs.docker.com/docker-for-mac/install)
+1. Install [CRC](https://developers.redhat.com/products/codeready-containers) or log into an OpenShift cluster.
+1. Install [skaffold](https://skaffold.dev/docs/install/).
+1. Install [docker-for-mac](https://docs.docker.com/docker-for-mac/install) and set up buildx.
+1. Create a [quay account](https://quay.io/repository/) or another alternative (docker, ibm, etc).
 
 _Note:_ You can use minikube, but we'll need to install additional resources.
 
@@ -101,25 +98,6 @@ _Note:_ You can use minikube, but we'll need to install additional resources.
     # Optional: to enable Monitoring/Prometheus, refer to your version of CRC: https://access.redhat.com/documentation/en-us/red_hat_codeready_containers/1.12/html/getting_started_guide/administrative-tasks_gsg#starting-monitoring-alerting-telemetry_gsg
    ```
 
-   For minikube:
-   ```sh
-   # Minikube is lightweight compared to crc but we still require a cerain amount of cpu's and ram.
-   # Small clusters are hard to work with and if your computer can handle it, run with these settings
-
-    minikube config set cpus 2
-    minikube config set memory 4000
-
-    # Start minikube
-    minikube start
-
-    # Minikube requires a few additional resources. 
-    # This command will install: operator-framework, prometheus operator, and kube-state
-    make setup-minikube
-
-    # Ensure commands are available using eval().
-    eval $(minikube docker-env)
-   ```
-
 1. Create a docker Setup with a private registry on Openshift CRC or use quay.io. Creating a [quay.io](https://quay.io) account is the easiest
    registry to start development.
 
@@ -127,78 +105,52 @@ _Note:_ You can use minikube, but we'll need to install additional resources.
    the sourcing automatically for you.
 
    ```sh
-   export IMAGE_REGISTRY=your.registry.url.here/username
+   export IMAGE_REGISTRY=quay.io/${QUAY_USER}
    ```
+
+1. Set up [docker buildx](https://docs.docker.com/buildx/working-with-buildx/#set-buildx-as-the-default-builder).
 
 1. Build and push your images for the operator.
 
     ```sh
-    operator-sdk build your.registry.url.here/username/image-name
-    docker push your.registry.url.here/username/image-name
+    make docker-build
     ```
 
-1. Start developing! Re-push and iterate.
+1. Log in to your quay account and make the repositories created by the push public.
+
+1. You are now ready to run the skaffold build tool.
+
+   ```sh
+   make skaffold-dev
+   ```
 
 ---
 
-## Building and Running
+## Building
 
-### Building and pushing
+   ```sh
+   # Builds the executable and packages the docker image
+   make docker-build
+   ```
 
-```sh
-# Builds the executable and packages the docker image
- make build
+   ```s
+   export TAG=${VERSION}
+   # Builds the executable and packages the docker image using the TAG
+   make docker-build
 
- # Pushes the image to your registry.
- make push
-```
+   # Builds bundle using the TAG for the related images
+   make bundle-stable
 
-### Running locally (manually)
+   export VERSION="${VERSION}"
+   # Builds the operator bundle using the VERSION
+   make bundle-build
 
-```sh
-# Once the image is made and available you can run these commands
+   # Deploys the bundle (pushes it)
+   make bundle-deploy 
 
-# make uninstall ensures there is no prior installation on your system
-make uninstall
-
-# make install will install all the crds and the operator image with an example CR.
-make install
-
-## Note: you can chain together make commands --so you can run this one command instead:
-make build uninstall install
-
-```
-
----
-
-## Local Development
-
-### Developing with Skaffold (automatic)
-
-For a faster dev experience you may enjoy skaffold.
-
-Development flows can be improved a bit using [skaffold](https://skaffold.dev/). To use these steps you'll need to install skaffold.
-The skaffold script is made to redeploy resources as needed.
-
-When you install skaffold, you can then run these commands:
-
-```sh
-# Run skaffold in dev mode, will watch file changes and auto restart pods
-make skaffold-dev
-
-# Run skaffold in run mode, will not watch changes
-make skaffold-run
-```
-
-### Developing with operator-sdk (automatic)
-
-This is a very fast method of rebuilding locally. It uses the same roles as the real operator by supplying a kubeconfig to the operator-sdk run command.
-
-This is recommended if you do not want to pull and push images to remote registries.
-
-```sh
-make setup-operator-sdk run-operator-sdk
-```
+   # Make an operator index using the bundle and pushes it (can be deployed as a catalogsource)
+   make bundle-dev-index-multiarch
+   ```
 
 ---
 
@@ -210,17 +162,8 @@ Testing has been simplified thanks to the Makefile.
 # Run unit tests
 make test
 
-# Results in amount of code coverage provided via unit tests
-make test-cover
-
 # Run end to end - uses your current kubectl context
 # end to end will run the controller and test to make sure it installed correctly
-make test-e2e
-
+# NOTE: Requires a secret to be available in the root folder called redhat-marketplace-pull-secret.env for regsitration.
+make test-ci-int 
 ```
-
-Unit tests are available in the same folder of the file being tested.
-I.E. MarketplaceConfig unit tests are available under `/pkg/controller/marketplaceconfig`. 
-
-_Note:_ the testing suite is undergoing updates,
-as such, this may undergo changes.
