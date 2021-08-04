@@ -69,7 +69,7 @@ Available fields:
 
 | Field       | Required | Valid Values                 | Description                                                                                                                        |
 | :---------- | :------- | :--------------------------- | :--------------------------------------------------------------------------------------------------------------------------------- |
-| metric      | yes      | string                       | Metric identifier unique to that metric in the prometheus format (my_metric).                                                      |
+| metricId      | yes      | string                       | Metric identifier unique to that metric in the prometheus format (my_metric).                                                      |
 | name        | no       | string                       | Common name meant to be used in graph and charts.                                                                                  |
 | description | no       | string                       | Common description meant to be used by graphs and charts                                                                           |
 | query       | yes      | string                       | Prometheus query to gather the metric data.                                                                                        |
