@@ -105,9 +105,34 @@ Here is a convenient flow chart to use for releasing:
 
 1. Test the newly generated bundles using the `test-catalog-source`. For more info see [testing latest build](#testing-latest-builds).
 
-1. Upload your generated bundle to Partner Connect following these steps [partner connect](#updating-partner-connect).
+1. Test the build against the [certification pipeline](https://github.com/redhat-openshift-ecosystem/certification-releases/blob/main/4.9/ga/operator-cert-workflow.md)
+   1. Login with kubeadmin context to a certification cluster
+   1. Set the TAG to the build of the release branch
+   1. Set the [PYXIS_API_KEY](https://github.com/redhat-openshift-ecosystem/certification-releases/blob/main/4.9/ga/operator-cert-workflow.md#step-b---get-api-key)
+   1. Run the certification pipeline using the script. Accept all defaults when prompted.
+      ```
+      export TAG=2.5.0-839
+      export IMAGE_REGISTRY=quay.io/rh-marketplace
+      export PYXIS_API_KEY=YOURKEY
+      make operator/test-certify
+      ```
 
-1. When the release PR is approved and testing complete, publish the bundle in Partner Connect.
+1. Resolve any issues reported by the certification pipeline. [Troubleshooting](https://github.com/redhat-openshift-ecosystem/certification-releases/blob/main/4.9/ga/troubleshooting.md)
+
+1. When the release PR is approved and testing complete, publish the bundle by submitting it using the certification pipeline
+   1. [Authorizing a GITHUB_TOKEN](https://github.com/redhat-openshift-ecosystem/certification-releases/blob/main/4.9/ga/troubleshooting.md#authorized-github-usernames)
+      ```
+      export TAG=2.5.0-839
+      export IMAGE_REGISTRY=quay.io/rh-marketplace
+      export PYXIS_API_KEY=YOURKEY
+      export SUBMIT=true
+      export GITHUB_TOKEN=YOURTOKEN
+      make operator/test-certify
+      ```
+
+1. The pipeline submit opens a [pull request](https://github.com/redhat-openshift-ecosystem/certified-operators/pulls)
+   1. If the pull request checks pass and is merged, the operator bundle is now published
+   1. If the pull request checks fail, inspect for a reason, or open a ticket as appropriate
 
 1. Merge the release PR.
 
