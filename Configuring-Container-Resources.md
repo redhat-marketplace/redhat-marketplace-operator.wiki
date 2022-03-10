@@ -1,4 +1,12 @@
-To configure a containers resources, modify the Subscription as follows
+To configure the controller-manager resources, modify the ClusterServiceVersion 
+`oc -n openshift-redhat-marketplace edit csv redhat-marketplace-operator.v2.6.2`
+
+Update the resources.limits to the desired values. Example ClusterServiceVersion:
+  - https://github.com/redhat-marketplace/certified-operators/blob/2.6.2/operators/redhat-marketplace-operator/2.6.2/manifests/redhat-marketplace-operator.clusterserviceversion.yaml#L852
+
+---
+
+To configure the component containers resources, modify the Subscription as follows
 
 ```
 apiVersion: operators.coreos.com/v1alpha1
