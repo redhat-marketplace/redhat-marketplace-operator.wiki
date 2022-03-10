@@ -4,7 +4,7 @@
 
 - [Onboarding Metering Definitions](./meterdefinition-onboarding)
 - [Using the report tool](./report-tool)
-- [Configuring Container Resources](./config-container-resources)
+- [Configuring Container Resources](./Configuring-Container-Resources)
 
 ## Contributing
 
