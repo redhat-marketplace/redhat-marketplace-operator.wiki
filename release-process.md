@@ -107,6 +107,7 @@ Here is a convenient flow chart to use for releasing:
 
 1. Test the build against the [certification pipeline](https://github.com/redhat-openshift-ecosystem/certification-releases/blob/main/4.9/ga/operator-cert-workflow.md)
    1. Login with kubeadmin context to a certification cluster
+   1. Check all nodes are up and healthy `oc get nodes`
    1. Set the TAG to the build of the release branch
    1. Set the [PYXIS_API_KEY](https://github.com/redhat-openshift-ecosystem/certification-releases/blob/main/4.9/ga/operator-cert-workflow.md#step-b---get-api-key)
    1. Run the certification pipeline using the script. Accept all defaults when prompted.
