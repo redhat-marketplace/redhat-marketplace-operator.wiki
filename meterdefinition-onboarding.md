@@ -5,7 +5,7 @@
 This onboarding doc has some work involved, if you intend to following along you'll at least need these two prereqs.
 
 - OpenShift CLI (oc) or kubectl
-- An OpenShift cluster with Red Hat Marketplace operator installed
+- An OpenShift cluster with IBM Metrics Operator installed
 
 ## Meter Definition Description
 
@@ -354,7 +354,7 @@ Apply your meterdefinition to the cluster. And you can then inspect these things
 
 All data collected by MeterDefinitions are stored in Prometheus. We'll create a fake meter report for the last hour, use a CLI tool and the prometheus port-forwarded locally to debug.
 
-1. Install the [Red Hat Marketplace Operator](https://marketplace.redhat.com/en-us/documentation/getting-started).
+1. Install the [IBM Metrics Operator](https://marketplace.redhat.com/en-us/documentation/getting-started).
 1. Install your meter definition.
 1. Port forward to prometheus for your local host.
    ```sh
