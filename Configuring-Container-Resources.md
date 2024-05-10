@@ -1,8 +1,6 @@
-To configure the controller-manager resources, modify the ClusterServiceVersion 
-`oc -n openshift-redhat-marketplace edit csv redhat-marketplace-operator.v2.6.2`
+To configure the controller-manager resources, modify the Subscription Config 
 
-Update the resources.limits to the desired values. Example ClusterServiceVersion:
-  - https://github.com/redhat-marketplace/certified-operators/blob/2.6.2/operators/redhat-marketplace-operator/2.6.2/manifests/redhat-marketplace-operator.clusterserviceversion.yaml#L852
+https://github.com/operator-framework/operator-lifecycle-manager/blob/master/doc/design/subscription-config.md
 
 ---
 
@@ -26,7 +24,22 @@ spec:
   sourceNamespace: openshift-marketplace
   startingCSV: redhat-marketplace-operator.v2.6.2
 ```
+---
 
+Customize `ibm-metrics-operator` Subscription as needed for containers
+* metric-state
+* rhm-data-service
+* meter-report
+* authcheck
+* kube-rbac-proxy-1
+* kube-rbac-proxy-2
+
+Customize `redhat-marketplace-operator` Subscription as needed for containers
+* watch-keeper
+* rhm-remoteresource-controller
+* authcheck
+
+---
 Multiple containers can be configured, ex:
 
 `{"resources":{"containers":{"system":{"limits":{"cpu":"500m"}},"system2":{"limits":{"cpu":"1"}}}}}`
