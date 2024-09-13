@@ -5,6 +5,7 @@
 - [Onboarding Metering Definitions](./meterdefinition-onboarding)
 - [Using the report tool](./report-tool)
 - [Configuring Container Resources](./Configuring-Container-Resources)
+- [Troubleshooting: Must Gather](./Troubleshooting-Must-Gather)
 
 ## Contributing
 
