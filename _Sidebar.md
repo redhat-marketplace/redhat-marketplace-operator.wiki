@@ -6,6 +6,7 @@
 - [Using the report tool](./report-tool)
 - [Configuring Container Resources](./Configuring-Container-Resources)
 - [Troubleshooting: Must Gather](./Troubleshooting-Must-Gather)
+- [Troubleshooting: redhat-marketplace-pull-secret & ibm-entitlement-key](./Troubleshooting-Key)
 
 ## Contributing
 
