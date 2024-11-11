@@ -4,14 +4,14 @@ https://github.com/operator-framework/operator-lifecycle-manager/blob/master/doc
 
 ---
 
-To configure the component containers resources, modify the Subscription as follows
+To configure the component containers resources, modify the Subscription `spec.config` as follows
 
 ```
 apiVersion: operators.coreos.com/v1alpha1
 kind: Subscription
 metadata:
-  name: redhat-marketplace-operator
-  namespace: openshift-redhat-marketplace
+  name: ibm-metrics-operator
+  namespace: ibm-software-central
 spec:
   channel: stable
   config:
@@ -19,10 +19,10 @@ spec:
     - name: CONFIG
       value: '{"resources":{"containers":{"metric-state":{"limits":{"memory":"1000Mi"}}}}}'
   installPlanApproval: Automatic
-  name: redhat-marketplace-operator
+  name: ibm-metrics-operator
   source: certified-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: redhat-marketplace-operator.v2.6.2
+  startingCSV: ibm-metrics-operator.v2.17.6
 ```
 ---
 
@@ -33,11 +33,8 @@ Customize `ibm-metrics-operator` Subscription as needed for containers
 * authcheck
 * kube-rbac-proxy-1
 * kube-rbac-proxy-2
-
-Customize `redhat-marketplace-operator` Subscription as needed for containers
 * watch-keeper
-* rhm-remoteresource-controller
-* authcheck
+
 
 ---
 Multiple containers can be configured, ex:
