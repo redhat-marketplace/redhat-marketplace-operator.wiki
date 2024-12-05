@@ -9,9 +9,9 @@ To configure the controller-manager resources, modify the Subscription Config
 To configure ibm-metrics-operator parameters, modify the Subscription `spec.config.env`
 
 Config env properties for ibm-metrics-operator are specified in the config pkg
-https://github.com/redhat-marketplace/redhat-marketplace-operator/blob/develop/v2/pkg/config/config.go
+* https://github.com/redhat-marketplace/redhat-marketplace-operator/blob/develop/v2/pkg/config/config.go
 
-Example: Specify the initial number of data-service replicas when installing and creating the Subscription
+**Example:** Specify the initial number of data-service replicas when installing and creating the Subscription
 * _data-service does not support scale-in_
 
 ```
@@ -37,6 +37,8 @@ spec:
 
 To configure the component containers resources, modify the Subscription `spec.config.env` to specify `name: CONFIG`
 * SubscriptionConfig spec is passed down to the container resources
+
+**Example:** specify metric-state container memory limit
 
 ```
 apiVersion: operators.coreos.com/v1alpha1
