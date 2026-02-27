@@ -5,6 +5,7 @@
 - [Onboarding Metering Definitions](./meterdefinition-onboarding)
 - [Using the report tool](./report-tool)
 - [Configuring Container Resources](./Configuring-Container-Resources)
+- [Configuring Custom Routes](./Configuring-Custom-Routes)
 - [Troubleshooting: Must Gather](./Troubleshooting-Must-Gather)
 - [Troubleshooting: redhat-marketplace-pull-secret & ibm-entitlement-key](./Troubleshooting-Key)
 - [Troubleshooting: No reported data on IBM Software Central when using IBM License Service](./Troubleshooting:-No-reported-data-on-IBM-Software-Central-when-using-IBM-License-Service)
