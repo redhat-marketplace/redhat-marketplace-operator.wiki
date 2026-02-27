@@ -14,9 +14,9 @@ metadata:
 spec:
   dataService:
     route:
-      enabled: true
+      disabled: false
       spec: 
-        host: mycustomhost.domain
+        host: custom.domain
         to:
           kind: Service
           name: rhm-data-service
@@ -43,15 +43,18 @@ metadata:
   name: datareporterconfig
   namespace: ibm-software-central
 spec:
-  host: custom.domain
-  to:
-    kind: Service
-    name: ibm-data-reporter-operator-controller-manager-metrics-service
-    weight: 100
-  port:
-    targetPort: 8443
-  tls:
-    termination: reencrypt
-    insecureEdgeTerminationPolicy: Redirect
-  wildcardPolicy: None
+  route:
+    disabled: false
+    spec:
+      host: custom.domain
+      to:
+        kind: Service
+        name: ibm-data-reporter-operator-controller-manager-metrics-service
+        weight: 100
+      port:
+        targetPort: 8443
+      tls:
+        termination: reencrypt
+        insecureEdgeTerminationPolicy: Redirect
+      wildcardPolicy: None
 ```
