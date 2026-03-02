@@ -4,6 +4,7 @@ The IBM Metrics Operator and IBM Data Reporter Operator create default Routes fo
 
 * To customize the `rhm-data-service` Route, configure the  `MarketplaceConfig` `spec.dataService.route.spec`
 * To disable the `rhm-data-service` Route, configure the `MarketplaceConfig` `spec.dataService.route.disabled`
+* **Note**: Deleting the `spec.dataService.route.spec` will not revert the Route host to the automatic host
 
 ```
 apiVersion: marketplace.redhat.com/v1alpha1
@@ -34,7 +35,7 @@ spec:
 
 * To customize the `ibm-data-reporter` Route, configure the  `DataReporterConfig` `spec.route.spec`
 * To disable the `ibm-data-reporter` Route, configure the `DataReporterConfig` `spec.route.disabled`
-
+* **Note**: Deleting the `spec.dataService.route.spec` will not revert the Route host to the automatic host
 
 ```
 apiVersion: marketplace.redhat.com/v1alpha1
