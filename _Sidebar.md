@@ -9,6 +9,7 @@
 - [Troubleshooting: Must Gather](./Troubleshooting-Must-Gather)
 - [Troubleshooting: redhat-marketplace-pull-secret & ibm-entitlement-key](./Troubleshooting-Key)
 - [Troubleshooting: No reported data on IBM Software Central when using IBM License Service](./Troubleshooting:-No-reported-data-on-IBM-Software-Central-when-using-IBM-License-Service)
+- [Troubleshooting: Resetting the rhm-data-service](./Troubleshooting:-Resetting-the-rhm-data-service)
 
 ## Contributing
 
