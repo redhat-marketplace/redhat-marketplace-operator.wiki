@@ -10,6 +10,7 @@
 - [Troubleshooting: redhat-marketplace-pull-secret & ibm-entitlement-key](./Troubleshooting-Key)
 - [Troubleshooting: No reported data on IBM Software Central when using IBM License Service](./Troubleshooting:-No-reported-data-on-IBM-Software-Central-when-using-IBM-License-Service)
 - [Troubleshooting: Resetting the rhm-data-service](./Troubleshooting:-Resetting-the-rhm-data-service)
+- [Troubleshooting: kube-rbac-proxy http: TLS handshake error](./Troubleshooting:-kube-rbac-proxy-error)
 
 ## Contributing
 
